@@ -1,0 +1,38 @@
+# Pastas geradas automaticamente pelo Quartus II
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+hc_output/
+timing/
+work/
+
+# Arquivos temporários, relatórios e logs de compilação
+*.rpt
+*.chg
+*.log
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.jdi
+*.smsg
+*.summary
+*.done
+*.qws
+*.bak
+*.old
+
+# Arquivos de simulação / ModelSim gerados automaticamente
+*.vcd
+*.wlf
+transcript
+modelsim.ini
+
+# Arquivos do sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
