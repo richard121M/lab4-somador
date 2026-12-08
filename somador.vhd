@@ -17,7 +17,7 @@ entity somador is
 end somador;
 
 architecture main of somador is
-    signal co0,co1,co2,co3,co4,co5 : bit;
+   signal co0,co1,co2,co3,co4,co5 : bit;
 
 	component somadorCompleto is
         port(
@@ -27,6 +27,13 @@ architecture main of somador is
 	end component somadorCompleto;
 	
 	begin
-	--soma0 : somadorCompleto port map( a => a0, b => b0, ci => f, co => co0, s => s0);
-	s0 <= b0;
+	soma0 : somadorCompleto port map( a => a0, b => b0, ci => f, co => co0, s => s0);
+	soma1 : somadorCompleto port map( a => a1, b => b1, ci => co0, co => co1, s => s1);
+	soma2 : somadorCompleto port map( a => a2, b => b2, ci => co1, co => co2, s => s2);
+	soma3 : somadorCompleto port map( a => a3, b => b3, ci => co2, co => co3, s => s3);
+	soma4 : somadorCompleto port map( a => a4, b => b4, ci => co3, co => co4, s => s4);
+	soma5 : somadorCompleto port map( a => a5, b => b5, ci => co4, co => co5, s => s5);
+	--soma2 : somadorCompleto port map( a => a2, b => b2, ci => co1, co => co2, s => s2);
+	
+	--s0 <= b0;
 end architecture main;
