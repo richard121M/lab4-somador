@@ -1,39 +1,43 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity somador is
-    port(
-        --- bit de selecao da operacao ---
-        f , e: in bit;
-        --- valores dos bits de a na operacao ---
-        a0, a1, a2, a3,a4, a5 : in bit;
-        
-        --- valores dos bits de b na operacao ---
-        b0, b1, b2, b3, b4, b5 : in bit;
 
-        --- valores dos bits de s na operacao ---
-        s0, s1, s2, s3, s4, s5: out bit
-    );
-end somador;
-
-architecture main of somador is
-   signal co0,co1,co2,co3,co4,co5 : bit;
-
-	component somadorCompleto is
-        port(
-            a, b, ci : in bit;
-            co, s: out bit
-        );
-	end component somadorCompleto;
+entity somador is 
+	port(
+		a :in std_logic_vector(5 downto 0);
+		b : in std_logic_vector(5 downto 0);
+		cin : in std_logic;
+		s : out std_logic_vector(5 downto 0)
+	);
+end entity somador;
+architecture rtl of  somador is 
+	signal Cout : std_logic_vector(5 downto 0);
+	component somador_completo is 
+		port(
+			a :in std_logic;
+			b :in std_logic;
+			ci: in std_logic;
+			s :out std_logic;
+			co :out std_logic
+	);
+	end component somador_completo;
+	
+	component meio_somador is 
+	port(
+			a :in std_logic;
+			b :in std_logic;
+			s :out std_logic;
+			co :out std_logic
+	);
+	end component meio_somador;
 	
 	begin
-	soma0 : somadorCompleto port map( a => a0, b => b0, ci => f, co => co0, s => s0);
-	soma1 : somadorCompleto port map( a => a1, b => b1, ci => co0, co => co1, s => s1);
-	soma2 : somadorCompleto port map( a => a2, b => b2, ci => co1, co => co2, s => s2);
-	soma3 : somadorCompleto port map( a => a3, b => b3, ci => co2, co => co3, s => s3);
-	soma4 : somadorCompleto port map( a => a4, b => b4, ci => co3, co => co4, s => s4);
-	soma5 : somadorCompleto port map( a => a5, b => b5, ci => co4, co => co5, s => s5);
-	--soma2 : somadorCompleto port map( a => a2, b => b2, ci => co1, co => co2, s => s2);
+	S0 : somador_completo port map (a => a(0), b => b(0), ci => cin    , co => Cout(0), s => s(0));
+	S1 : somador_completo port map (a => a(1), b => b(1), ci => Cout(0), co => Cout(1), s => s(1));
 	
-	--s0 <= b0;
-end architecture main;
+	S2 : somador_completo port map (a => a(2), b => b(2), ci => Cout(1), co => Cout(2), s => s(2));
+	S3 : somador_completo port map (a => a(3), b => b(3), ci => Cout(2), co => Cout(3), s => s(3));
+	
+	S4 : somador_completo port map (a => a(4), b => b(4), ci => Cout(3), co => Cout(4), s => s(4));
+	S5 : somador_completo port map (a => a(5), b => b(5), ci => Cout(4), co => Cout(5), s => s(5));
+end architecture rtl;
